@@ -1,0 +1,18 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Output schema of US New Business Filings Monitor",
+  "properties": {
+    "filings": {
+      "type": "string",
+      "title": "New business filings",
+      "description": "Normalized new business entity filings from CO, CT, NY, and OR state registries.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "summary": {
+      "type": "string",
+      "title": "Run summary",
+      "description": "Per-state scan counts, delivered items, watermarks, and truncation status.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/SUMMARY"
+    }
+  }
+}
