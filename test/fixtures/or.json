@@ -1,0 +1,47 @@
+[
+ {
+  "registry_number": "266405993",
+  "business_name": "SWEETHEART FLORIST",
+  "entity_type": "ASSUMED BUSINESS NAME",
+  "registry_date": "2026-12-15T08:25:28.000",
+  "associated_name_type": "PRINCIPAL PLACE OF BUSINESS",
+  "address": "17120 SE POWELL BLVD",
+  "city": "PORTLAND",
+  "state": "OR",
+  "zip": "97236",
+  "jurisdiction": "OR",
+  "business_details": {
+   "url": "http://egov.sos.state.or.us/br/pkg_web_name_srch_inq.do_name_srch?p_name=&p_regist_nbr=266405993&p_srch=PHASE1&p_print=FALSE&p_entity_status=ACTINA"
+  }
+ },
+ {
+  "registry_number": "266415190",
+  "business_name": "UNDER FABRICATION LLC",
+  "entity_type": "DOMESTIC LIMITED LIABILITY COMPANY",
+  "registry_date": "2026-12-15T08:24:29.000",
+  "associated_name_type": "PRINCIPAL PLACE OF BUSINESS",
+  "address": "31692 PITTSBURG RD",
+  "city": "SAINT HELENS",
+  "state": "OR",
+  "zip": "97051",
+  "jurisdiction": "OR",
+  "business_details": {
+   "url": "http://egov.sos.state.or.us/br/pkg_web_name_srch_inq.do_name_srch?p_name=&p_regist_nbr=266415190&p_srch=PHASE1&p_print=FALSE&p_entity_status=ACTINA"
+  }
+ },
+ {
+  "registry_number": "266380790",
+  "business_name": "ARLINGTON MARKET & FUEL LLC",
+  "entity_type": "DOMESTIC LIMITED LIABILITY COMPANY",
+  "registry_date": "2026-12-15T08:22:38.000",
+  "associated_name_type": "PRINCIPAL PLACE OF BUSINESS",
+  "address": "100 ON THE MALL ST",
+  "city": "ARLINGTON",
+  "state": "OR",
+  "zip": "97812",
+  "jurisdiction": "OR",
+  "business_details": {
+   "url": "http://egov.sos.state.or.us/br/pkg_web_name_srch_inq.do_name_srch?p_name=&p_regist_nbr=266380790&p_srch=PHASE1&p_print=FALSE&p_entity_status=ACTINA"
+  }
+ }
+]

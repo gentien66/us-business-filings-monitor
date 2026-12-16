@@ -1,0 +1,140 @@
+{
+  "title": "US New Business Filings Monitor input",
+  "description": "Choose the state registries to watch and optional filters. Leave the date fields empty to start with the default 7-day lookback; scheduled runs automatically continue from the last processed date and return only new records.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "states": {
+      "title": "State registries",
+      "type": "array",
+      "description": "Official state open-data registries to read. Only records not processed on an earlier run are returned.",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "co",
+          "ct",
+          "ny",
+          "or"
+        ],
+        "enumTitles": [
+          "Colorado — Business Entities",
+          "Connecticut — Business Registry Master",
+          "New York — Corporations & Other Entities: All Filings",
+          "Oregon — Active Businesses"
+        ]
+      },
+      "default": [
+        "co",
+        "ct",
+        "ny",
+        "or"
+      ],
+      "prefill": [
+        "co",
+        "ct",
+        "ny",
+        "or"
+      ],
+      "sectionCaption": "Sources",
+      "sectionDescription": "All four sources are official Socrata open-data APIs published by the state governments. No login, API key or proxy is needed."
+    },
+    "keywords": {
+      "title": "Include name keywords",
+      "type": "array",
+      "description": "Optional. Deliver only entities whose name contains at least one of these keywords (case-insensitive). Example: [\"roofing\", \"restaurant\", \"logistics\"]. Leave empty for all new filings.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "default": []
+    },
+    "excludeKeywords": {
+      "title": "Exclude name keywords",
+      "type": "array",
+      "description": "Optional. Skip entities whose name contains any of these keywords (case-insensitive).",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "default": []
+    },
+    "entityTypeGroups": {
+      "title": "Entity type groups",
+      "type": "array",
+      "description": "Optional. Deliver only these normalized entity type groups. Leave empty for all types.",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "LLC",
+          "Corporation",
+          "Nonprofit",
+          "Partnership",
+          "Assumed Name",
+          "Other"
+        ]
+      },
+      "default": []
+    },
+    "includeForeignEntities": {
+      "title": "Include foreign entities",
+      "type": "boolean",
+      "description": "Include foreign-registered entities (companies formed in another state or country that registered to do business here). Turn off to keep only domestic formations.",
+      "editor": "checkbox",
+      "default": true
+    },
+    "maxItemsPerState": {
+      "title": "Max new records per state",
+      "type": "integer",
+      "description": "Upper bound on delivered records per state per run. You are charged only for delivered records, so this also caps the cost of a run. Additional records remain for the next run.",
+      "editor": "number",
+      "default": 500,
+      "minimum": 1,
+      "maximum": 1000,
+      "sectionCaption": "Run limits"
+    },
+    "lookbackDays": {
+      "title": "First-run lookback (days)",
+      "type": "integer",
+      "description": "Used when there is no saved state (first run, or after resetting state): how many days back the actor reads. Default 7.",
+      "editor": "number",
+      "default": 7,
+      "minimum": 1,
+      "maximum": 60
+    },
+    "overlapDays": {
+      "title": "Overlap days for late-loaded data",
+      "type": "integer",
+      "description": "State portals sometimes load records a day or two late. Each run re-reads this many days before the saved watermark; records already seen are skipped by id, so nothing is delivered twice. Default 2.",
+      "editor": "number",
+      "default": 2,
+      "minimum": 0,
+      "maximum": 14
+    },
+    "since": {
+      "title": "Explicit start date (backfill)",
+      "type": "string",
+      "description": "Optional. Read from this calendar date (YYYY-MM-DD) instead of the automatic window. Use it for a one-off backfill. Seen records are still skipped.",
+      "editor": "datepicker",
+      "dateType": "absolute"
+    },
+    "resetState": {
+      "title": "Reset saved state",
+      "type": "boolean",
+      "description": "Ignore the saved watermark and seen ids for this run and start again from the lookback window. Use after changing filters if you want to re-check recent records.",
+      "editor": "checkbox",
+      "default": false,
+      "sectionCaption": "Advanced",
+      "sectionDescription": "Leave these values as they are for normal scheduled monitoring."
+    },
+    "stateStoreName": {
+      "title": "State store name",
+      "type": "string",
+      "description": "Name of the Apify key-value store that holds the per-state watermark and seen ids. Keep the same value across scheduled runs of one tracking setup. Use different names to run independent watchlists.",
+      "editor": "textfield",
+      "default": "business-filings-state"
+    }
+  },
+  "required": []
+}

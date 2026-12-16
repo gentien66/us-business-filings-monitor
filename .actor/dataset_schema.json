@@ -1,0 +1,76 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "source": { "type": "string", "description": "State code: co, ct, ny or or" },
+      "sourceName": { "type": "string", "description": "Official dataset name" },
+      "entityId": { "type": "string", "description": "Unique record identifier in the source (CO entity id, CT account number, NY film number, OR registry number)" },
+      "corpId": { "type": ["string", "null"], "description": "Registry corporation id where the state publishes one (New York DOS id, Connecticut record id)" },
+      "name": { "type": "string", "description": "Business entity name" },
+      "entityType": { "type": ["string", "null"], "description": "Entity type exactly as published by the state" },
+      "entityTypeGroup": { "type": "string", "description": "Normalized type: LLC, Corporation, Nonprofit, Partnership, Assumed Name or Other" },
+      "status": { "type": ["string", "null"], "description": "Registry status when published (e.g. Good Standing, Active)" },
+      "formationDate": { "type": "string", "description": "Formation / registration / filing date (YYYY-MM-DD)" },
+      "filingType": { "type": ["string", "null"], "description": "Filing document type (New York only; e.g. ARTICLES OF ORGANIZATION)" },
+      "isForeign": { "type": "boolean", "description": "True when the entity was formed outside this state or country and registered to do business here" },
+      "address": { "type": ["string", "null"], "description": "Principal business street address when published" },
+      "city": { "type": ["string", "null"] },
+      "state": { "type": ["string", "null"] },
+      "zip": { "type": ["string", "null"] },
+      "country": { "type": ["string", "null"] },
+      "county": { "type": ["string", "null"], "description": "Principal office county (New York only)" },
+      "jurisdiction": { "type": ["string", "null"], "description": "State/country of formation/jurisdiction" },
+      "naics": { "type": ["string", "null"], "description": "NAICS industry code with label (Connecticut only)" },
+      "registeredAgentOrg": { "type": ["string", "null"], "description": "Registered agent organization name when the agent is a company (Colorado only; never a person's name)" },
+      "officialUrl": { "type": ["string", "null"], "description": "Official state registry page to verify the entity where a stable link exists (Colorado, Oregon)" },
+      "datasetRecordUrl": { "type": ["string", "null"], "description": "Direct JSON URL of the source record" },
+      "sourceDataset": { "type": "string", "description": "Official dataset landing page" },
+      "firstSeenAt": { "type": "string", "description": "ISO timestamp when this actor first delivered the record" }
+    }
+  },
+  "views": {
+    "default": {
+      "title": "New business filings",
+      "display": { "component": "table" },
+      "transformation": {
+        "fields": [
+          "source",
+          "name",
+          "entityTypeGroup",
+          "entityType",
+          "status",
+          "formationDate",
+          "city",
+          "state",
+          "address",
+          "county",
+          "isForeign",
+          "jurisdiction",
+          "naics",
+          "officialUrl",
+          "datasetRecordUrl"
+        ]
+      }
+    },
+    "verification": {
+      "title": "Verification & metadata",
+      "display": { "component": "table" },
+      "transformation": {
+        "fields": [
+          "source",
+          "sourceName",
+          "entityId",
+          "corpId",
+          "filingType",
+          "formationDate",
+          "firstSeenAt",
+          "officialUrl",
+          "datasetRecordUrl",
+          "sourceDataset",
+          "registeredAgentOrg"
+        ]
+      }
+    }
+  }
+}

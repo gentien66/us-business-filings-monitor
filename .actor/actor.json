@@ -1,0 +1,17 @@
+{
+  "actorSpecification": 1,
+  "name": "us-business-filings-monitor",
+  "title": "US New Business Filings Monitor — Official State Registry Leads (CO, CT, NY, OR)",
+  "description": "Monitor official US state open-data registries for newly formed business entities in Colorado, Connecticut, New York and Oregon. Returns normalized, deduplicated new-filing leads with entity name, type, status, formation date, address, county and a link to the source record. Scheduled runs return only records that are new since the previous run. No login, no API key, no proxies.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 1024,
+  "input": "./input_schema.json",
+  "readme": "../README.md",
+  "dockerfile": "../Dockerfile",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "usesStandbyMode": false
+}

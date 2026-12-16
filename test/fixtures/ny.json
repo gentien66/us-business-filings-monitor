@@ -1,0 +1,47 @@
+[
+ {
+  "corpid_num": "8156334",
+  "film_num": "261214005396",
+  "date_filed": "2026-12-14T00:00:00.000",
+  "approved_date": "2026-12-14T00:00:00.000",
+  "eff_date": "2026-12-14T00:00:00.000",
+  "dura_date": "PERPETUAL",
+  "mod_certcode": "01DA A",
+  "entitytype": "DOMESTIC LIMITED LIABILITY COMPANY",
+  "documenttype": "ARTICLES OF ORGANIZATION",
+  "law": "LIMITED LIABILITY COMPANY LAW - 203 LIMITED LIABILITY COMPANY LAW",
+  "corp_name": "NESH PRODUCTION STUDIOS LLC",
+  "cnty_prin_ofc": "Kings",
+  "juris": "NY"
+ },
+ {
+  "corpid_num": "8156333",
+  "film_num": "261214005395",
+  "date_filed": "2026-12-14T00:00:00.000",
+  "approved_date": "2026-12-14T00:00:00.000",
+  "eff_date": "2026-12-14T00:00:00.000",
+  "dura_date": "PERPETUAL",
+  "mod_certcode": "01DA A",
+  "entitytype": "DOMESTIC LIMITED LIABILITY COMPANY",
+  "documenttype": "ARTICLES OF ORGANIZATION",
+  "law": "LIMITED LIABILITY COMPANY LAW - 203 LIMITED LIABILITY COMPANY LAW",
+  "corp_name": "LIVING RIVER SCULPTURE TRAIL LLC",
+  "cnty_prin_ofc": "New York",
+  "juris": "NY"
+ },
+ {
+  "corpid_num": "8156332",
+  "film_num": "261214005394",
+  "date_filed": "2026-12-14T00:00:00.000",
+  "approved_date": "2026-12-14T00:00:00.000",
+  "eff_date": "2026-12-14T00:00:00.000",
+  "dura_date": "PERPETUAL",
+  "mod_certcode": "01DA A",
+  "entitytype": "DOMESTIC LIMITED LIABILITY COMPANY",
+  "documenttype": "ARTICLES OF ORGANIZATION",
+  "law": "LIMITED LIABILITY COMPANY LAW - 203 LIMITED LIABILITY COMPANY LAW",
+  "corp_name": "KEEPSIA LLC",
+  "cnty_prin_ofc": "Erie",
+  "juris": "NY"
+ }
+]

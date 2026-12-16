@@ -1,0 +1,8 @@
+node_modules
+storage
+.test-storage
+.local-run
+.git
+*.log
+test
+scripts
