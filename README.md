@@ -165,17 +165,21 @@ Create an Apify **Schedule** (e.g. daily at 06:00 local time) and run the Actor 
 - **State terms.** Each dataset page (linked above) states the portal's terms of use and license. Check them for your use case; attribution to the state is good practice.
 - **Rate limits.** The public Socrata tier throttles unauthenticated requests per IP. The Actor makes one sequential request per page (1,000 rows), retries HTTP 429/5xx with backoff, and caps each state at 5,000 scanned rows per run.
 
-## Pricing (proposed — pay per event)
+## Pricing — pay per event
+
+The rates below are the ones published on this Actor's Pricing tab and the ones billed per run.
 
 | Event | Price | Notes |
 | --- | --- | --- |
-| `apify-default-dataset-item` (new business record delivered) | **$0.0025** / record (paid tiers) | FREE tier $0.004; BRONZE $0.003; SILVER $0.0025; GOLD $0.002; PLATINUM/DIAMOND $0.0015 |
-| Actor start (`apify-actor-start`) | $0.0001 / GB (standard) | platform default |
-| Duplicates, filtered-out records, invalid rows, errors | **$0** | never written to the dataset |
+| `apify-default-dataset-item` (one new business record delivered) | **$0.0025** / record | Free plan $0.004; BRONZE $0.003; SILVER $0.0025; GOLD $0.002; PLATINUM/DIAMOND $0.0015 |
+| Actor start (`apify-actor-start`) | $0.0001 / GB (standard) | platform default, charged once per run |
+| Duplicates, filtered-out records, invalid rows, errors | **$0** | never written to the dataset, never charged |
 
-Example: watching Colorado only (~600 new entities/day) with no filter ≈ 18,000 records/month ≈ **$45/month** at $0.0025. A keyword-filtered watchlist (e.g. "roofing", "restaurant") delivering ~20 records/day ≈ **$1.50/month**. A daily run with no new records costs only the tiny start fee.
+You pay only for records actually delivered to your dataset. A scheduled run that finds nothing new costs only the start event.
 
-See `LISTING.md` for the full Store listing copy, pricing rationale and publish checklist.
+Example: watching Colorado only (~600 new entities/day) with no filter ≈ 18,000 records/month ≈ **$45/month** on the SILVER rate ($0.0025); $72/month on the Free plan ($0.004). A keyword-filtered watchlist (e.g. "roofing", "restaurant") delivering ~20 records/day ≈ **$1.50/month**. 
+
+See `LISTING.md` in this repository for the Store listing copy, pricing rationale and the maintenance checklist.
 
 ## Limits & honest notes
 
@@ -205,7 +209,7 @@ apify login                # with the account that will publish the Actor
 apify push                 # builds from this folder using .actor/actor.json + Dockerfile
 ```
 
-Then in Apify Console set the Actor's **Pricing** (pay per event, primary event `apify-default-dataset-item` at $0.0025, FREE tier $0.004), categories `LEAD_GENERATION`, `BUSINESS`, and paste the description from `LISTING.md`, and click **Publish to Store**.
+This Actor is published in Apify Store (`deolil/us-business-filings-monitor`). To ship a change, run `apify push` from this folder (or start a build from the Console's Builds tab); the Store README and input schema follow the new build. Pricing (pay per event, primary event `apify-default-dataset-item`, tiers as listed above) and the Store categories (`LEAD_GENERATION`, `BUSINESS`) are edited in Console → Actor → Pricing / Publication.
 
 ## Changelog
 
