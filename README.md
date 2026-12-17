@@ -171,13 +171,13 @@ The rates below are the ones published on this Actor's Pricing tab and the ones 
 
 | Event | Price | Notes |
 | --- | --- | --- |
-| `apify-default-dataset-item` (one new business record delivered) | **$0.0025** / record | Free plan $0.004; BRONZE $0.003; SILVER $0.0025; GOLD $0.002; PLATINUM/DIAMOND $0.0015 |
-| Actor start (`apify-actor-start`) | $0.0001 / GB (standard) | platform default, charged once per run |
+| `apify-default-dataset-item` (one new business record delivered) | **$2.50** / 1,000 records ($0.0025) on Silver | No discount (Free) plan $4.00 / 1,000 ($0.004); Bronze $3.00 / 1,000; Silver $2.50 / 1,000; Gold $2.00 / 1,000 |
+| Actor start (`apify-actor-start`) | $0.00005 per event | same rate on every plan tier |
 | Duplicates, filtered-out records, invalid rows, errors | **$0** | never written to the dataset, never charged |
 
 You pay only for records actually delivered to your dataset. A scheduled run that finds nothing new costs only the start event.
 
-Example: watching Colorado only (~600 new entities/day) with no filter ≈ 18,000 records/month ≈ **$45/month** on the SILVER rate ($0.0025); $72/month on the Free plan ($0.004). A keyword-filtered watchlist (e.g. "roofing", "restaurant") delivering ~20 records/day ≈ **$1.50/month**. 
+Example: watching Colorado only (~600 new entities/day) with no filter ≈ 18,000 records/month ≈ **$45/month** on the Silver rate ($2.50 / 1,000); $72/month on the Free plan ($4.00 / 1,000). A keyword-filtered watchlist (e.g. "roofing", "restaurant") delivering ~20 records/day ≈ **$1.50/month**. 
 
 See `LISTING.md` in this repository for the Store listing copy, pricing rationale and the maintenance checklist.
 
